@@ -1,0 +1,52 @@
+generator client {
+  provider = "prisma-client"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model Usuario {
+  id_usuario              Int       @id @default(autoincrement())
+  nome                    String
+  email                   String    @unique
+  senha_hash              String
+  data_expiracao_sessao   DateTime?
+  @@map("usuario")
+}
+
+model Tutor {
+  id_tutor           Int           @id @default(autoincrement())
+  nome               String
+  cpf_criptografado  String        @db.Text
+  telefone           String?
+  email              String?
+  pets               Pet[]
+  agendamentos       Agendamento[]
+  @@map("tutor")
+}
+
+model Pet {
+  id_pet     Int           @id @default(autoincrement())
+  id_tutor   Int
+  nome       String
+  especie    String
+  raca       String?
+  idade      Int?
+  tutor      Tutor         @relation(fields: [id_tutor], references: [id_tutor], onDelete: Cascade)
+  agendamentos Agendamento[]
+  @@map("pet")
+}
+
+model Agendamento {
+  id_agendamento   Int      @id @default(autoincrement())
+  id_pet           Int
+  id_tutor         Int
+  data_agendamento  DateTime
+  descricao        String?
+  status           String   @default("Agendado")
+  pet              Pet      @relation(fields: [id_pet], references: [id_pet], onDelete: Cascade)
+  tutor            Tutor    @relation(fields: [id_tutor], references: [id_tutor], onDelete: Cascade)
+  @@map("agendamento")
+}

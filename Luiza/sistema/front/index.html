@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Clínica Veterinária</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>🐾 Clínica Veterinária</h1>
+    <div id="login" class="card">
+        <h2>Login</h2>
+        <input id="email" placeholder="email" value="luiza@clinica.com">
+        <input id="senha" type="password" placeholder="senha" value="123456">
+        <button onclick="login()">Entrar</button>
+        <p id="msgLogin"></p>
+    </div>
+
+    <div id="sistema" style="display:none">
+        <div class="card">
+            <h2>🔍 Buscar Tutor</h2>
+            <input id="busca" placeholder="Digite nome ou CPF">
+            <button onclick="carregarTutores()">Confirmar Busca</button>
+        </div>
+        <div class="card">
+            <h2>👤 Cadastrar Tutor</h2>
+            <input id="tNome" placeholder="Nome">
+            <input id="tCpf" placeholder="CPF">
+            <input id="tTel" placeholder="Telefone">
+            <input id="tEmail" placeholder="Email">
+            <button onclick="salvarTutor()">Salvar Tutor</button>
+        </div>
+        <div class="card">
+            <h2>👥 Tutores</h2>
+            <div id="listaTutores"></div>
+        </div>
+        <div class="card">
+            <h2>🐶 Cadastrar Pet</h2>
+            <select id="pTutor"></select>
+            <input id="pNome" placeholder="Nome do pet">
+            <input id="pEspecie" placeholder="Espécie">
+            <input id="pRaca" placeholder="Raça">
+            <input id="pIdade" type="number" placeholder="Idade">
+            <button onclick="salvarPet()">Salvar Pet</button>
+        </div>
+        <div class="card">
+            <h2>📅 Agendamentos - Ordenado por Data</h2>
+            <select id="aPet"></select>
+            <input id="aData" type="datetime-local">
+            <input id="aDesc" placeholder="Descrição">
+            <button onclick="salvarAgendamento()">Agendar</button>
+            <div id="listaAg"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
